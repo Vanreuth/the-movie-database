@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { getMovieDetails } from "../services/api";
+
+const API_KEY = "f7c39c3f3a50c1349e2ebca17eb80b17";
+const BASE_URL = "https://api.themoviedb.org/3";
+
+const getMovieDetails = async (id) => {
+  const response = await fetch(`${BASE_URL}/movie/${id}?api_key=${API_KEY}`);
+  return await response.json();
+};
 
 export default function MovieDetails() {
   const { id } = useParams();
